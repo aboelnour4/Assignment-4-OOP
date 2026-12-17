@@ -1,4 +1,6 @@
-﻿namespace Assignment_4_OOP
+﻿using System.Diagnostics.Contracts;
+
+namespace Assignment_4_OOP
 {
     internal class Program
     {
@@ -20,10 +22,22 @@
             //4)provides a common structure for different classes
 
             //Encapsulation->Inheritance->Polymorphism->Abstraction
-           //-------------------------------------------------------------------
+            //-------------------------------------------------------------------
 
-            //Q2
+            //Q2  Abstract Classes vs. Interfaces 
+            //a)  What is the difference between an Abstract Class and an Interface?
+            //b)  When would you choose an Interface instead of an Abstract Class?
+            //c)  Can a class inherit from multiple abstract classes? Can it implement multiple interfaces?
+            //-----------------------ans--------------------------------------------
+            //a)
+            //- Abstract Class Can contain fields constructors and implemented or abstract methods
+            //-Interface Defines a contract that classes must implement
+            
+            //b)When different classes need to share common behavior without sharing the same parent class
 
+            //c)
+            //Abstract Classes No a class can inherit from only one class
+            // Interfaces Yes a class can implement multiple interfaces
             #endregion
 
 
