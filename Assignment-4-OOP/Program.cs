@@ -32,7 +32,7 @@ namespace Assignment_4_OOP
             //a)
             //- Abstract Class Can contain fields constructors and implemented or abstract methods
             //-Interface Defines a contract that classes must implement
-            
+
             //b)When different classes need to share common behavior without sharing the same parent class
 
             //c)
@@ -41,29 +41,107 @@ namespace Assignment_4_OOP
             #endregion
 
 
+            #region part_02
+            
+                DeliveryAddress address1 =
+                    new DeliveryAddress("Cairo", "Nasr City", 10);
+
+                DeliveryAddress address2 =
+                    new DeliveryAddress("Giza", "October", 20);
+
+                DeliveryAddress address3 =
+                    new DeliveryAddress("Alexandria", "Miami", 30);
 
 
+                StandardShipment standard = new StandardShipment(
+                    "SH001",
+                    "Books",
+                    2m,
+                    50m,
+                    address1
+                );
 
 
+                ExpressShipment express = new ExpressShipment(
+                    "SH002",
+                    "Laptop",
+                    3m,
+                    60m,
+                    address2,
+                    25m
+                );
 
 
+                InternationalShipment international =
+                    new InternationalShipment(
+                        "SH003",
+                        "Mobile",
+                        4m,
+                        70m,
+                        address3,
+                        "Germany",
+                        30m
+                    );
 
 
+                DeliveryCenter center =
+                    new DeliveryCenter("Main Delivery Center");
 
 
+                center.AddShipment(standard);
+                center.AddShipment(express);
+                center.AddShipment(international);
 
 
+                Console.WriteLine("ALL SHIPMENT DETAILS");
+
+                center.PrintAllShipments();
 
 
+                center.PrintTrackingStatuses();
 
 
+                center.PrintAllInsuranceCosts();
 
 
+                Console.WriteLine(" ITRACKABLE ARRAY ");
+
+                ITrackable[] trackableShipments =
+                {
+                standard,
+                express,
+                international
+            };
+
+                foreach (ITrackable shipment in trackableShipments)
+                {
+                    Console.WriteLine(shipment.GetTrackingStatus());
+                }
 
 
+                Console.WriteLine(" IINSURABLE ARRAY ");
+
+                IInsurable[] insurableShipments =
+                {
+                standard,
+                express,
+                international
+            };
+
+                foreach (IInsurable shipment in insurableShipments)
+                {
+                    Console.WriteLine(
+                        "Insurance Cost: " + shipment.CalculateInsurance()
+                    );
+                }
 
 
+                Console.WriteLine("\nProgram Finished.");
 
+                Console.ReadKey();
+
+
+            #endregion
 
 
 
@@ -75,4 +153,46 @@ namespace Assignment_4_OOP
 
         }
     }
-}
+
+  }
+
+
+
+
+
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
